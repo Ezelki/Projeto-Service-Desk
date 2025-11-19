@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Meus Incidentes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="incluirIncidente()">
+        <ion-icon slot="icon-only" name="add-circle-sharp"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-card *ngFor="let incidente of incidentes">
+      <ion-card-header>
+        <ion-card-title>{{incidente.assunto}}</ion-card-title>
+        <ion-card-subtitle>#{{incidente.cod_incidente}}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Descrição: </strong>{{incidente.descricao}}</p>
+        <p><strong>Solicitante: </strong>{{incidente.nomeatendente}}</p>
+        <p><strong>Responsável: </strong>{{incidente.usuario}} </p>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="10">
+              <strong>Status: </strong>{{incidente.status}}
+            </ion-col>
+            <ion-col size="10">
+              <strong>Prazo: </strong>{{incidente.dataPrevisao | date:'yyyy/MM/dd'}}
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+        <ion-buttons>
+          <ion-button (click)="alterarIncidente(incidente)" color="primary">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button (click)="excluirIncidente(incidente)" color="danger">
+            <ion-icon  slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="incluirIncidente()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

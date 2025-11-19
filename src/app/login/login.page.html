@@ -1,0 +1,37 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Faça seu login.</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Login</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="loginForm">
+        <ion-item>
+          <ion-label position="floating">Email</ion-label>
+          <ion-input type="text" formControlName="email" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Senha</ion-label>
+          <ion-input type="password" formControlName="senha" required></ion-input>
+        </ion-item>
+
+        <ion-button type="submit" (click)="fazerLogin()" [disabled]="loginForm.invalid" expand="block">Entrar</ion-button>
+  
+      </form>
+      <!-- Mensagem de erro substituindo ion-alert -->
+      <div *ngIf="erroLogin" class="erro-mensagem">
+        <ion-label color="danger">
+          <ion-icon name="warning" slot="start"></ion-icon>
+          Login ou senha inválidos!
+        </ion-label>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,24 @@
+.icon-button {
+    --background: white;
+    --color: black;
+    --border-radius: 8px;
+    height: 100px;
+    padding: 0;
+  }
+  
+  .button-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  
+  .button-content ion-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .button-content ion-label {
+    font-size: 14px;
+  }

@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Alterar Incidente</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fechar()">Fechar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <ion-item>
+      <ion-input [(ngModel)]="incidente.assunto" label="Assunto"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-textarea [(ngModel)]="incidente.descricao" label="Descrição"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-select [(ngModel)]="incidente.urgencia" label="Urgência">
+        <ion-select-option value="Alta">Alta</ion-select-option>
+        <ion-select-option value="Media">Média</ion-select-option>
+        <ion-select-option value="Baixa">Baixa</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+  <ion-button (click)="salvarIncidente()" expand="block">Salvar</ion-button>
+</ion-content>
